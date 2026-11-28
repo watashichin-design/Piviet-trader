@@ -266,7 +266,7 @@ function bitgetUrl(){var s=coin==='pi-network'?'PIUSDT':coin==='bitcoin'?'BTCUSD
 document.getElementById('openBitgetTop').onclick=function(){window.open(bitgetUrl(),'_blank');};
 document.getElementById('openBitgetBuy').onclick=function(){window.open(bitgetUrl(),'_blank');};
 document.getElementById('openBitgetSell').onclick=function(){window.open(bitgetUrl(),'_blank');};
-async function loadVisitor(){var el=document.getElementById('visitorCount');var local=0;try{local=parseInt(localStorage.getItem('piviet_trader_visits')||'0')+1;localStorage.setItem('piviet_trader_visits',local);if(el)el.innerText=local.toLocaleString('vi-VN');}catch(e){}try{var r=await fetch('https://abacus.jasoncameron.dev/hit/piviet-trader/visits');var d=await r.json();if(d&&d.value){if(el)el.innerText=Number(d.value).toLocaleString('vi-VN');return;}}catch(e){}try{var r2=await fetch('https://api.countapi.xyz/hit/piviet-trader/visits');var d2=await r2.json();if(d2&&d2.value&&el)el.innerText=Number(d2.value).toLocaleString('vi-VN');}catch(e){}}
+async function loadVisitor(){var el=document.getElementById('visitorCount');if(!el)return;try{var v=localStorage.getItem('piviet_trader_visits')||'1';el.innerText=Number(v).toLocaleString('vi-VN');}catch(e){}}
 loadVisitor();function isPiBrowser(){var ua=navigator.userAgent||'';return /PiBrowser/i.test(ua)||!!window.Pi;}
 var pendingPiLink=null;
 document.querySelectorAll('.nav a').forEach(function(a){a.addEventListener('click',function(e){if(isPiBrowser())return;e.preventDefault();pendingPiLink=a.href;document.getElementById('piModal').classList.add('show');});});
