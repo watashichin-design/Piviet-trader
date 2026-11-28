@@ -1,6 +1,27 @@
 <!DOCTYPE html>
-<html lang="vi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>PiViet Trader - Coi Pi</title><meta name="theme-color" content="#12051f"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="PiViet Trader"><link rel="apple-touch-icon" href="https://watashichin-design.github.io/Piviet-trader/icon.png">
+<html lang="vi"><head><style>
+@font-face {
+  font-family: "Optimistic";
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url("/fonts/OptimisticAI_VF_Optimized.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Optimistic Mono";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/OptimisticMono_W_TextRegular.woff2") format("woff2");
+}
+:where(html) {
+  font-family: "Optimistic", system-ui, sans-serif;
+}
+:where(code, pre, kbd, samp) {
+  font-family: "Optimistic Mono", ui-monospace, monospace;
+}
+</style><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PiViet Trader - Coi Pi</title><meta name="theme-color" content="#12051f"><link rel="manifest" href="manifest.json"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="PiViet Trader"><link rel="apple-touch-icon" href="icon.png">
 <style>*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#12051f;color:#fff;padding:14px;padding-bottom:40px}
 .top{display:flex;align-items:center;gap:10px}.logo{width:48px;height:48px;background:#6a1fa2;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:30px;color:#ffd700;font-weight:900}
 h1{font-size:22px;margin:0}small{color:#c9a8ff}
@@ -11,7 +32,8 @@ h1{font-size:22px;margin:0}small{color:#c9a8ff}
 input{width:100%;padding:12px;border-radius:12px;border:1px solid #ddd;margin:6px 0;font-size:15px}.row{display:flex;gap:8px}.row button{flex:1;padding:10px;border-radius:10px;border:0;font-weight:800;cursor:pointer;background:#2a1450;color:#fff}.row button.on{background:#ffd700;color:#3b0a5e}
 table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:8px;border-bottom:1px solid #2a1450;text-align:left}.up{color:#22c55e}.down{color:#ef4444}.note{font-size:12px;color:#a78bfa;line-height:1.5}
 .sent-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.sent{border-radius:14px;padding:14px;text-align:center}.sent b{font-size:28px;display:block}.sent span{font-size:12px}.share-row{display:flex;gap:8px;margin-top:10px}.share-row button,.share-row a{flex:1;padding:12px;border:0;border-radius:12px;font-weight:800;cursor:pointer;text-align:center;text-decoration:none;font-size:13px}.btn-tiktok{background:#000;color:#fff;border:1px solid #333}.btn-fb{background:#1877f2;color:#fff}.btn-copy{background:#ffd700;color:#3b0a5e}.gauge{height:10px;background:#2a1450;border-radius:20px;overflow:hidden;margin:8px 0}.gauge i{display:block;height:100%;background:linear-gradient(90deg,#ef4444,#ffd700,#22c55e)}
-.zone-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.zone{border-radius:14px;padding:12px;text-align:center}.zone b{font-size:20px;display:block}.zone span{font-size:12px}.zone-buy{background:#dcfce7;color:#166534}.zone-sell{background:#fee2e2;color:#991b1b}.zone-stop{background:#1e0f36;color:#fff;border:1px solid #ef4444}.zone-tp{background:#fef9c3;color:#854d0e}.plan-line{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px dashed #2a1450;font-size:14px}
+.zone-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.zone{border-radius:14px;padding:12px;text-align:center}.zone b{font-size:20px;display:block}.zone span{font-size:12px}.zone-buy{background:#dcfce7;color:#166534}.zone-sell{background:#fee2e2;color:#991b1b}.zone-stop{background:#1e0f36;color:#fff;border:1px solid #ef4444}.zone-tp{background:#fef9c3;color:#854d0e}.btn-bitget{background:#00f0ff;color:#000!important;border:0}.btn-bitget2{background:#00f0ff;color:#000;border:0;padding:12px;border-radius:12px;font-weight:800;cursor:pointer;width:100%;margin-top:8px}
+.plan-line{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px dashed #2a1450;font-size:14px}
 #zoneBanner{position:fixed;left:12px;right:12px;top:12px;z-index:99;border-radius:16px;padding:14px;font-weight:800;display:none;box-shadow:0 10px 30px rgba(0,0,0,.5)}#zoneBanner.buy{background:#22c55e;color:#0d0318}#zoneBanner.sell{background:#ef4444;color:#fff}#zoneBanner.stop{background:#111;color:#ffd700;border:2px solid #ef4444}.alert-on{background:#22c55e!important;color:#0d0318!important}.alert-off{background:#2a1450!important}
 .news-item{display:flex;gap:10px;background:#fff;color:#222;border-radius:12px;padding:12px;margin:8px 0;text-decoration:none}.news-item b{color:#222}.news-item small{color:#666}.badge{background:#ef4444;color:#fff;font-size:11px;font-weight:800;padding:3px 8px;border-radius:20px;height:fit-content;flex-shrink:0}.badge.hot{background:#ef4444}.badge.new{background:#22c55e}
 .candle-legend{display:flex;gap:12px;font-size:12px;margin:6px 0}.candle-legend span{display:flex;align-items:center;gap:4px}.dot{width:10px;height:14px;display:inline-block}
@@ -22,7 +44,7 @@ table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:8px;borde
 <a class="cho" href="https://apppichop1202.pinet.com" target="_blank" rel="noopener">🛒 Pi Chợ</a>
 <a class="eco" href="https://ecosystem.pinet.com/apps" target="_blank" rel="noopener">🌐 Ecosystem</a>
 </div><div id="installBox" class="card" style="border:2px solid #ffd700;display:none"><b>📱 Cài PiViet Trader ra màn hình chính</b><p class="note" id="installText">Bấm nút dưới để mở như app thật, 1 chạm là vào, khỏi gõ link.</p><div class="row"><button id="installBtn" style="background:#ffd700;color:#3b0a5e">📲 Cài app ngay</button><button id="dismissInstall">Để sau</button></div></div><div class="tabs"><button data-coin="pi-network" class="on">PI</button><button data-coin="bitcoin">BTC</button><button data-coin="ethereum">ETH</button></div>
-<div class="card"><div id="coinName">PI / USD</div><div class="price" id="price">Đang tải...</div><div id="change"></div><div id="vnd" style="margin-top:6px"></div><div id="time" class="note"></div><button class="btn" id="refreshBtn">🔄 Cập nhật giá ngay</button></div>
+<div class="card"><div id="coinName">PI / USD</div><div class="price" id="price">Đang tải...</div><div id="change"></div><div id="vnd" style="margin-top:6px"></div><div id="time" class="note"></div><button class="btn-bitget2" id="openBitgetTop">🟦 Mở Bitget - Mua / Bán ngay</button><button class="btn" id="refreshBtn">🔄 Cập nhật giá ngay</button></div>
 
 <div class="card"><b>😱😍 Tâm lý thị trường</b><div class="sent-grid" style="margin-top:10px"><div class="sent" style="background:#fff;color:#222"><span>Chỉ số Sợ hãi & Tham lam</span><b id="fearVal">—</b><span id="fearLabel">Đang tải...</span><div class="gauge"><i id="fearBar" style="width:50%"></i></div><span>0 = Sợ hãi cực độ • 100 = Tham lam cực độ</span></div><div class="sent" style="background:#fff;color:#222"><span>BTC Dominance</span><b id="btcDom">—</b><span id="btcDomNote">% vốn hóa thị trường là BTC</span><div class="gauge"><i id="btcBar" style="width:50%;background:#f7931a"></i></div><span id="btcTrend"></span></div></div><p class="note" id="sentAdvice">Đang tải...</p><button class="btn" id="refreshSent">🔄 Cập nhật tâm lý</button></div><div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><b>📈 Biểu đồ nến Nhật</b><span id="rangeLabel">7 ngày</span></div>
 <div class="row" style="margin:10px 0"><button data-days="1">24H</button><button data-days="7" class="on">7D</button><button data-days="30">30D</button><button data-days="90">90D</button></div>
@@ -37,7 +59,7 @@ table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:8px;borde
 <div id="zonePlan"></div>
 <div style="margin-top:10px"><b>Kế hoạch cho ngày mai:</b><p id="zoneAdvice" style="line-height:1.6"></p></div>
 <p class="note">Cách tính: LUÔN lấy Cao / Thấp / Đóng của 24H qua để tính Pivot, không ăn theo khung 7D / 30D bạn đang coi. Pivot = (Cao nhất 24H + Thấp nhất 24H + Giá đóng 24H)/3. Vùng mua = quanh Pivot / Hỗ trợ 1. Vùng bán = Kháng cự 1 / 2. Cắt lỗ = dưới Hỗ trợ 2. Tỉ lệ Lãi/Lỗ luôn tính sẵn để bạn không đánh kèo lỗ nhiều hơn lãi. Chỉ tham khảo, không phải lời khuyên đầu tư.</p>
-<div id="zoneAlertBox" style="background:#0d0318;border:1px solid #ffd700;border-radius:12px;padding:12px;margin-top:10px"><b>🔔 Báo động chạm vùng — Tự kêu khi giá chạm</b><p class="note" id="zoneAlertStatus">Đang tắt. Bật lên để nó tự kêu khi giá chạm vùng mua / bán / cắt lỗ.</p><div class="row"><button id="toggleZoneAlert" class="alert-off">🔔 Bật báo động vùng</button><button id="testSound">🔊 Thử tiếng kêu</button></div><div class="row" style="margin-top:8px"><button id="enableNotif">📱 Bật thông báo</button><button id="clearZoneAlerts">♻️ Báo lại từ đầu</button></div><div id="zoneAlertLog" style="font-size:13px;line-height:1.6;margin-top:8px"></div></div><button class="btn" id="copyPlan">📋 Copy kế hoạch ngày mai</button><p class="note" id="copyPlanStatus"></p></div>
+<div id="zoneAlertBox" style="background:#0d0318;border:1px solid #ffd700;border-radius:12px;padding:12px;margin-top:10px"><b>🔔 Báo động chạm vùng — Tự kêu khi giá chạm</b><p class="note" id="zoneAlertStatus">Đang tắt. Bật lên để nó tự kêu khi giá chạm vùng mua / bán / cắt lỗ.</p><div class="row"><button id="toggleZoneAlert" class="alert-off">🔔 Bật báo động vùng</button><button id="testSound">🔊 Thử tiếng kêu</button></div><div class="row" style="margin-top:8px"><button id="enableNotif">📱 Bật thông báo</button><button id="clearZoneAlerts">♻️ Báo lại từ đầu</button></div><div id="zoneAlertLog" style="font-size:13px;line-height:1.6;margin-top:8px"></div></div><div class="row" style="margin-top:10px"><button id="openBitgetBuy" style="background:#22c55e;color:#fff">🟢 Mua trên Bitget theo vùng mua</button><button id="openBitgetSell" style="background:#ef4444;color:#fff">🔴 Bán trên Bitget theo vùng bán</button></div><p class="note">Bấm Mua / Bán là nhảy qua Bitget, đúng cặp coin bạn đang coi (PI/USDT, BTC/USDT, ETH/USDT). Giá đặt lệnh bạn tự nhập theo vùng mua / bán ở trên.</p><button class="btn" id="copyPlan">📋 Copy kế hoạch ngày mai</button><p class="note" id="copyPlanStatus"></p></div>
 <div class="card"><b>💬 Nhận định nhanh</b><p id="advice" style="line-height:1.6">Đang tải...</p><p class="note">Chỉ tham khảo, không phải lời khuyên đầu tư.</p></div>
 
 <div class="card"><b>🔥 Tin nóng Pi - Cập nhật mới nhất</b><div class="note" id="newsTime"></div><div id="newsList"></div><button class="btn" id="refreshNews">🔄 Cập nhật tin</button></div>
@@ -236,41 +258,12 @@ document.getElementById('enableNotif').onclick=async()=>{ try{ const p=await Not
 document.getElementById('clearZoneAlerts').onclick=()=>{ window.__fired={}; document.getElementById('zoneAlertLog').innerHTML=''; document.getElementById('zoneAlertStatus').innerText='✅ Đã reset — sẽ báo lại từ đầu khi giá chạm vùng.'; };
 // Gắn zones vào biến toàn cục trong calcZones + kiểm tra sau mỗi lần load giá
 
-// ===== CÀI APP RA MÀN HÌNH CHÍNH (PWA) =====
-(function(){
- // Tạo icon Pi từ canvas, không cần file ảnh riêng
- try{
-  const cv=document.createElement('canvas'); cv.width=512; cv.height=512; const c=cv.getContext('2d');
-  c.fillStyle='#6a1fa2'; c.fillRect(0,0,512,512); c.fillStyle='#ffd700'; c.font='bold 320px Arial'; c.textAlign='center'; c.textBaseline='middle'; c.fillText('π',256,280);
-  const iconUrl=cv.toDataURL('image/png');
-  const manifest={name:'PiViet Trader',short_name:'PiViet Trader',start_url:'https://watashichin-design.github.io/Piviet-trader/',display:'standalone',background_color:'#12051f',theme_color:'#12051f',icons:[{src:iconUrl,sizes:'512x512',type:'image/png',purpose:'any maskable'}]};
-  const blob=new Blob([JSON.stringify(manifest)],{type:'application/manifest+json'});
-  const link=document.createElement('link'); link.rel='manifest'; link.href=URL.createObjectURL(blob); document.head.appendChild(link);
-  const apple=document.querySelector('link[rel="apple-touch-icon"]'); if(apple) apple.href=iconUrl;
- }catch(e){}
- // Service Worker bằng blob để chạy offline + mở nhanh
- try{
-  if('serviceWorker' in navigator){
-   const swCode="self.addEventListener('fetch',e=>{});";
-   const swBlob=new Blob([swCode],{type:'text/javascript'});
-   navigator.serviceWorker.register(URL.createObjectURL(swBlob)).catch(()=>{});
-  }
- }catch(e){}
- let deferred=null;
- const box=document.getElementById('installBox');
- const isIOS=/iPhone|iPad|iPod/i.test(navigator.userAgent);
- const isStandalone=window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone;
- if(!isStandalone && box){ box.style.display='block';
-  if(isIOS){ document.getElementById('installText').innerText='iPhone: bấm nút Chia sẻ (hình vuông + mũi tên) ở dưới trình duyệt → chọn "Thêm vào Màn hình chính" → bấm Thêm. Từ lần sau bấm icon PiViet Trader trên màn hình là vào ngay như app.'; document.getElementById('installBtn').innerText='📱 Xem cách cài trên iPhone'; }
- }
- window.addEventListener('beforeinstallprompt',e=>{ e.preventDefault(); deferred=e; if(box) box.style.display='block'; });
- document.getElementById('installBtn').onclick=async()=>{
-  if(isIOS){ alert('iPhone: Bấm nút Chia sẻ ở dưới trình duyệt (hình vuông có mũi tên) → Thêm vào Màn hình chính → Thêm.'); return; }
-  if(deferred){ deferred.prompt(); const r=await deferred.userChoice; document.getElementById('installText').innerText=r.outcome==='accepted'?'✅ Đã cài! Tìm icon PiViet Trader trên màn hình chính nhé.':'Bạn chưa cài, lúc nào muốn cài bấm lại nút này.'; deferred=null; }
-  else { alert('Trình duyệt này cài bằng cách: bấm Menu (3 chấm) → "Thêm vào Màn hình chính" / "Cài đặt ứng dụng". Trên Brave / Chrome Android nó sẽ hiện nút Cài đặt.'); }
- };
- document.getElementById('dismissInstall').onclick=()=>{ box.style.display='none'; };
-})();
+// PWA fix
+(function(){try{if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){});}}catch(e){}var deferred=null;var box=document.getElementById('installBox');var isIOS=/iPhone|iPad|iPod/i.test(navigator.userAgent);var isStandalone=window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone;if(!isStandalone&&box){box.style.display='block';if(isIOS){document.getElementById('installText').innerText='iPhone: bam nut Chia se o duoi trinh duyet - chon Them vao Man hinh chinh - bam Them.';document.getElementById('installBtn').innerText='Xem cach cai tren iPhone';}}window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferred=e;if(box)box.style.display='block';});document.getElementById('installBtn').onclick=function(){if(isIOS){alert('iPhone: Bam nut Chia se - Them vao Man hinh chinh - Them.');return;}if(deferred){deferred.prompt();deferred.userChoice.then(function(r){document.getElementById('installText').innerText=r.outcome==='accepted'?'Da cai! Tim icon PiViet Trader tren man hinh chinh nhe.':'Ban chua cai, muon cai bam lai nut nay.';});deferred=null;}else{alert('Chua thay nut Cai dat cua trinh duyet. Thu: bam Menu (3 cham) - Them vao Man hinh chinh / Cai dat ung dung.');}};document.getElementById('dismissInstall').onclick=function(){box.style.display='none';};})();
+function bitgetUrl(){var s=coin==='pi-network'?'PIUSDT':coin==='bitcoin'?'BTCUSDT':'ETHUSDT';return 'https://www.bitget.com/spot/'+s;}
+document.getElementById('openBitgetTop').onclick=function(){window.open(bitgetUrl(),'_blank');};
+document.getElementById('openBitgetBuy').onclick=function(){window.open(bitgetUrl(),'_blank');};
+document.getElementById('openBitgetSell').onclick=function(){window.open(bitgetUrl(),'_blank');};
 loadSentiment();
 load();loadNews();setInterval(load,60000);
-</script></body></html>
+</script><script>(function(){var loc=location.href.replace(/#.*$/,"");var ATTR_NAMES=["data-product-id","data-productid","data-product_id","product-id","productid","product_id","data-source-entity-id","source-entity-id","source_entity_id","data-product","data-metadata","data-meta"];var DATASET_KEYS=["productId","productid","product_id","sourceEntityId","sourceentityid","source_entity_id","product","metadata","meta"];function readProductId(value){if(typeof value!=="string"||value.length===0)return null;if(/^[0-9]{6,}$/.test(value))return value;var match=value.match(/(?:product(?:_|-)?id|source(?:_|-)?entity(?:_|-)?id)["'=:\s]+([0-9]{6,})/i);return match?match[1]:null}function extractProductId(start){for(var node=start;node&&node!==document.body;node=node.parentElement){for(var i=0;i<ATTR_NAMES.length;i++){var attrValue=node.getAttribute&&node.getAttribute(ATTR_NAMES[i]);var attrProductId=readProductId(attrValue);if(attrProductId)return attrProductId}var dataset=node.dataset||null;if(dataset){for(var j=0;j<DATASET_KEYS.length;j++){var dataValue=dataset[DATASET_KEYS[j]];var dataProductId=readProductId(dataValue);if(dataProductId)return dataProductId}}}return null}function isInlineMediaSlotElement(node){return !!(node&&node.getAttribute&&node.getAttribute("data-clippy-inline-media-slot")!==null)}function findInlineMediaSlot(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(isInlineMediaSlotElement(node))return node}return null}function readInlineMediaUrl(node){if(!node)return null;return node.getAttribute&&((node.getAttribute("data-clippy-inline-media-url")||node.getAttribute("data-url")||node.getAttribute("data_url")))||node.href||null}function stripHash(url){return String(url).replace(/#.*$/,"")}function urlsMatch(a,b){if(!a||!b)return false;try{return stripHash(new URL(a,loc).href)===stripHash(new URL(b,loc).href)}catch(_){return stripHash(a)===stripHash(b)}}function isFirstPartyReelUrl(value){try{var url=new URL(value,loc);if(url.protocol!=="https:")return false;var host=url.hostname.toLowerCase();var supported=host==="instagram.com"||host.endsWith(".instagram.com")||host==="facebook.com"||host.endsWith(".facebook.com");return supported&&/\/reels?\//i.test(url.pathname)}catch(_){return false}}function isInlineMediaUrlClick(node,href){var slot=findInlineMediaSlot(node);if(!slot)return false;var slotUrl=readInlineMediaUrl(slot);if(slotUrl)return urlsMatch(href,slotUrl);return isFirstPartyReelUrl(href)}function findDataHref(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(node.getAttribute){var href=node.getAttribute("data-href")||node.getAttribute("data-url");if(href)return{href:href,node:node}}}return null}var nativeOpen=window.open;window.open=function(url){if(parent!==window&&typeof url==="string"&&/^https?:\/\//.test(url)){parent.postMessage({type:"ecto:usercontent-link-click",href:url},"*");return null}return nativeOpen?nativeOpen.apply(window,arguments):null};document.addEventListener("click",function(e){var target=e.target instanceof Element?e.target:null;if(!target)return;if(parent===window)return;var a=target.closest?target.closest("a[href]"):null;if(a&&a.href&&/^https?:\/\//.test(a.href)&&a.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(a,a.href))return;var productId=extractProductId(target)||extractProductId(a);if(productId){e.preventDefault();parent.postMessage({type:"ecto-artifact-link-click",productId:productId},"*");return}e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:a.href},"*");return}var dataHref=findDataHref(target);if(dataHref&&/^https?:\/\//.test(dataHref.href)&&dataHref.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(dataHref.node,dataHref.href))return;e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:dataHref.href},"*")}},true)})();</script><script>(function(){var FOCUS_TYPE="ecto:artifact-focus-request";var CLOSE_TYPE="ecto:artifact-close-request";function focusArtifactDocument(){var body=document.body;if(!body)return;try{window.focus();}catch(e){}if(!body.hasAttribute("tabindex"))body.setAttribute("tabindex","-1");try{body.focus({preventScroll:true});}catch(e){try{body.focus();}catch(e2){}}}window.addEventListener("message",function(event){if(event.source!==window.parent)return;var data=event.data;if(!data||typeof data!=="object"||data.type!==FOCUS_TYPE)return;if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",focusArtifactDocument,{once:true});return;}focusArtifactDocument();});window.addEventListener("keydown",function(event){if(event.key!=="Escape")return;window.setTimeout(function(){if(event.defaultPrevented)return;window.parent.postMessage({type:CLOSE_TYPE},"*");},0);});})();</script></body></html>
