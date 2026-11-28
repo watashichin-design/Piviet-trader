@@ -32,6 +32,7 @@ h1{font-size:22px;margin:0}small{color:#c9a8ff}
 input{width:100%;padding:12px;border-radius:12px;border:1px solid #ddd;margin:6px 0;font-size:15px}.row{display:flex;gap:8px}.row button{flex:1;padding:10px;border-radius:10px;border:0;font-weight:800;cursor:pointer;background:#2a1450;color:#fff}.row button.on{background:#ffd700;color:#3b0a5e}
 table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:8px;border-bottom:1px solid #2a1450;text-align:left}.up{color:#22c55e}.down{color:#ef4444}.note{font-size:12px;color:#a78bfa;line-height:1.5}
 .sent-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.sent{border-radius:14px;padding:14px;text-align:center}.sent b{font-size:28px;display:block}.sent span{font-size:12px}.share-row{display:flex;gap:8px;margin-top:10px}.share-row button,.share-row a{flex:1;padding:12px;border:0;border-radius:12px;font-weight:800;cursor:pointer;text-align:center;text-decoration:none;font-size:13px}.btn-tiktok{background:#000;color:#fff;border:1px solid #333}.btn-fb{background:#1877f2;color:#fff}.btn-copy{background:#ffd700;color:#3b0a5e}.gauge{height:10px;background:#2a1450;border-radius:20px;overflow:hidden;margin:8px 0}.gauge i{display:block;height:100%;background:linear-gradient(90deg,#ef4444,#ffd700,#22c55e)}
+.zone-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.zone{border-radius:14px;padding:12px;text-align:center}.zone b{font-size:20px;display:block}.zone span{font-size:12px}.zone-buy{background:#dcfce7;color:#166534}.zone-sell{background:#fee2e2;color:#991b1b}.zone-stop{background:#1e0f36;color:#fff;border:1px solid #ef4444}.zone-tp{background:#fef9c3;color:#854d0e}.plan-line{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px dashed #2a1450;font-size:14px}
 .news-item{display:flex;gap:10px;background:#fff;color:#222;border-radius:12px;padding:12px;margin:8px 0;text-decoration:none}.news-item b{color:#222}.news-item small{color:#666}.badge{background:#ef4444;color:#fff;font-size:11px;font-weight:800;padding:3px 8px;border-radius:20px;height:fit-content;flex-shrink:0}.badge.hot{background:#ef4444}.badge.new{background:#22c55e}
 .candle-legend{display:flex;gap:12px;font-size:12px;margin:6px 0}.candle-legend span{display:flex;align-items:center;gap:4px}.dot{width:10px;height:14px;display:inline-block}
 </style></head><body>
@@ -52,6 +53,12 @@ table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:8px;borde
 
 <div class="grid"><div class="box"><span>RSI (14)</span><b id="rsi">—</b><span id="rsiNote"></span></div><div class="box"><span>Xu hướng</span><b id="trend">—</b><span id="trendNote"></span></div><div class="box"><span>Tín hiệu</span><b id="signal">—</b><span id="signalNote"></span></div></div>
 <div class="card"><b>🎯 Hỗ trợ / Kháng cự</b><table><tr><th>Mức</th><th>Giá</th><th>Cách giá hiện tại</th></tr><tbody id="levels"></tbody></table></div>
+<div class="card" style="border:2px solid #ffd700"><b>📅 Vùng mua / Vùng bán cho ngày mai</b><div class="note" id="zoneDate">Tự tính từ nến hôm nay — cập nhật theo giá thật</div>
+<div class="zone-grid" style="margin:12px 0"><div class="zone zone-buy"><span>🟢 VÙNG MUA</span><b id="zoneBuy">—</b><span id="zoneBuyNote"></span></div><div class="zone zone-sell"><span>🔴 VÙNG BÁN / CHỐT LỜI</span><b id="zoneSell">—</b><span id="zoneSellNote"></span></div><div class="zone zone-stop"><span>🛑 CẮT LỖ</span><b id="zoneStop">—</b><span id="zoneStopNote">Nếu đóng nến dưới giá này</span></div><div class="zone zone-tp"><span>🎯 CHỐT LỜI 2</span><b id="zoneTp2">—</b><span id="zoneTp2Note">Mục tiêu xa hơn</span></div></div>
+<div id="zonePlan"></div>
+<div style="margin-top:10px"><b>Kế hoạch cho ngày mai:</b><p id="zoneAdvice" style="line-height:1.6"></p></div>
+<p class="note">Cách tính: Pivot = (Cao nhất + Thấp nhất + Giá đóng)/3. Vùng mua = quanh Pivot / Hỗ trợ 1. Vùng bán = Kháng cự 1 / 2. Cắt lỗ = dưới Hỗ trợ 2. Tỉ lệ Lãi/Lỗ luôn tính sẵn để bạn không đánh kèo lỗ nhiều hơn lãi. Chỉ tham khảo, không phải lời khuyên đầu tư.</p>
+<button class="btn" id="copyPlan">📋 Copy kế hoạch ngày mai</button><p class="note" id="copyPlanStatus"></p></div>
 <div class="card"><b>💬 Nhận định nhanh</b><p id="advice" style="line-height:1.6">Đang tải...</p><p class="note">Chỉ tham khảo, không phải lời khuyên đầu tư.</p></div>
 
 <div class="card"><b>🔥 Tin nóng Pi - Cập nhật mới nhất</b><div class="note" id="newsTime"></div><div id="newsList"></div><button class="btn" id="refreshNews">🔄 Cập nhật tin</button></div>
@@ -104,7 +111,7 @@ async function load(){
   const lv=[['Kháng cự 2',hi*1.05],['Kháng cự 1',hi],['Hỗ trợ 1',lo],['Hỗ trợ 2',lo*0.95]];
   document.getElementById('levels').innerHTML=lv.map(x=>'<tr><td>'+x[0]+'</td><td>'+fmt(x[1])+'</td><td>'+(((x[1]-cur)/cur)*100).toFixed(2)+'%</td></tr>').join('');
   let adv='';if(r>70)adv='RSI trên 70, quá mua. Trader hay chốt lời 1 phần, không FOMO đuổi giá.';else if(r<30)adv='RSI dưới 30, quá bán. Có thể canh hồi, nhưng đừng bắt đáy bằng hết vốn.';else if(tr==='TĂNG')adv='MA7 trên MA25, xu hướng tăng. Canh mua khi giá về hỗ trợ, giữ kỷ luật cắt lỗ.';else adv='Xu hướng chưa rõ / đang giảm. Đứng ngoài chờ tín hiệu rõ hơn cũng là 1 lệnh tốt.';
-  document.getElementById('advice').innerText=adv;checkAlert();draw();
+  document.getElementById('advice').innerText=adv;calcZones();checkAlert();draw();
  }catch(e){document.getElementById('price').innerText='Chưa lấy được giá';document.getElementById('advice').innerText='Không lấy được giá lúc này, bấm Cập nhật giá ngay để thử lại.'}
 }
 function coinName(){return coin==='pi-network'?'PI':coin==='bitcoin'?'BTC':'ETH'}
@@ -157,6 +164,42 @@ document.getElementById('shareTiktok').onclick=(e)=>{e.preventDefault();const t=
 document.getElementById('zoomIn').onclick=()=>{chartZoom=Math.min(1400,chartZoom+200);document.getElementById('chart').style.width=chartZoom+'px';draw()};
 document.getElementById('zoomOut').onclick=()=>{chartZoom=Math.max(340,chartZoom-200);document.getElementById('chart').style.width=chartZoom+'px';draw()};
 document.getElementById('scrollEnd').onclick=()=>{document.querySelector('.chart-wrap').scrollLeft=9999};
+
+function calcZones(){
+ if(!prices.length||!cur) return;
+ const hi=Math.max(...prices), lo=Math.min(...prices), close=prices[prices.length-1];
+ const pivot=(hi+lo+close)/3;
+ const r1=2*pivot-lo, s1=2*pivot-hi, r2=pivot+(hi-lo), s2=pivot-(hi-lo);
+ const buyLow=s1, buyHigh=pivot, sellLow=r1, sellHigh=r2, stop=s2;
+ const buyMid=(buyLow+buyHigh)/2, sellMid=(sellLow+sellHigh)/2;
+ const risk=buyMid-stop, reward=sellMid-buyMid, rr=reward>0?(reward/Math.max(0.000001,risk)):0;
+ document.getElementById('zoneBuy').innerText=fmt(buyLow)+' - '+fmt(buyHigh);
+ document.getElementById('zoneBuyNote').innerText='Mua dần, chia 2 lần • Cách giá hiện tại '+(((buyMid-cur)/cur)*100).toFixed(2)+'%';
+ document.getElementById('zoneSell').innerText=fmt(sellLow)+' - '+fmt(sellHigh);
+ document.getElementById('zoneSellNote').innerText='Chốt 50% ở '+fmt(sellLow)+', còn lại giữ lên '+fmt(sellHigh);
+ document.getElementById('zoneStop').innerText=fmt(stop);
+ document.getElementById('zoneStopNote').innerText='Lỗ tối đa nếu mua ở '+fmt(buyMid)+' là '+((risk/buyMid)*100).toFixed(2)+'%';
+ document.getElementById('zoneTp2').innerText=fmt(r2);
+ document.getElementById('zoneTp2Note').innerText='Nếu phá '+fmt(r1)+' mới tính tiếp';
+ const tmr=new Date(Date.now()+86400000);
+ document.getElementById('zoneDate').innerText='Tính từ nến '+days+' ngày qua • Cho ngày '+tmr.toLocaleDateString('vi-VN')+' • Pivot: '+fmt(pivot);
+ document.getElementById('zonePlan').innerHTML=
+  '<div class="plan-line"><span>Giá hiện tại</span><b>'+fmt(cur)+'</b></div>'+
+  '<div class="plan-line"><span>🟢 Mua 1</span><b>'+fmt(buyLow)+'</b></div>'+
+  '<div class="plan-line"><span>🟢 Mua 2</span><b>'+fmt(buyHigh)+'</b></div>'+
+  '<div class="plan-line"><span>🛑 Cắt lỗ</span><b style="color:#ef4444">'+fmt(stop)+'</b></div>'+
+  '<div class="plan-line"><span>🎯 Chốt lời 1</span><b style="color:#22c55e">'+fmt(r1)+'</b></div>'+
+  '<div class="plan-line"><span>🎯 Chốt lời 2</span><b style="color:#22c55e">'+fmt(r2)+'</b></div>'+
+  '<div class="plan-line"><span>⚖️ Tỉ lệ Lãi / Lỗ</span><b>'+rr.toFixed(2)+' : 1 '+(rr>=2?'✅ Đẹp':'⚠️ Chưa đẹp, chờ giá về sát vùng mua hơn')+'</b></div>';
+ let adv='';
+ if(cur>buyHigh&&cur<r1) adv='Giá đang ở giữa vùng mua và vùng bán. Đừng FOMO đuổi. Chờ giá về vùng mua '+fmt(buyLow)+' - '+fmt(buyHigh)+' mới mua. Nếu đang cầm hàng, giữ và chốt dần ở '+fmt(r1)+'.';
+ else if(cur<=buyHigh) adv='Giá đang ở / gần vùng mua. Có thể mua dần 50% ở đây, còn 50% chờ về '+fmt(buyLow)+'. Nhớ cắt lỗ nếu đóng nến dưới '+fmt(stop)+'.';
+ else if(cur>=r1) adv='Giá đã lên tới vùng bán '+fmt(r1)+'. Không nên mua đuổi ở đây. Ai đang cầm thì chốt 50%, còn lại dời cắt lỗ lên '+fmt(pivot)+' để bảo vệ lãi.';
+ else adv='Giá đang lửng lơ. Chờ về vùng mua hoặc phá vùng bán rồi mới đánh.';
+ document.getElementById('zoneAdvice').innerText=adv;
+ window.__planText='📅 KẾ HOẠCH '+coinName()+' NGÀY '+tmr.toLocaleDateString('vi-VN')+' (PiViet Trader)\nGiá hiện tại: '+fmt(cur)+'\n🟢 Mua: '+fmt(buyLow)+' - '+fmt(buyHigh)+'\n🛑 Cắt lỗ: '+fmt(stop)+'\n🎯 Chốt lời 1: '+fmt(r1)+'\n🎯 Chốt lời 2: '+fmt(r2)+'\n⚖️ Lãi/Lỗ: '+rr.toFixed(2)+' : 1\n'+adv+'\nLink: https://watashichin-design.github.io/Piviet-trader/';
+}
+document.getElementById('copyPlan').onclick=async()=>{const t=window.__planText||'Chưa có kế hoạch';try{await navigator.clipboard.writeText(t);document.getElementById('copyPlanStatus').innerText='✅ Đã copy! Dán lên TikTok / Zalo / Facebook là được.'}catch(e){prompt('Copy kế hoạch:',t)}};
 loadSentiment();
 load();loadNews();setInterval(load,60000);
 </script><script>(function(){var loc=location.href.replace(/#.*$/,"");var ATTR_NAMES=["data-product-id","data-productid","data-product_id","product-id","productid","product_id","data-source-entity-id","source-entity-id","source_entity_id","data-product","data-metadata","data-meta"];var DATASET_KEYS=["productId","productid","product_id","sourceEntityId","sourceentityid","source_entity_id","product","metadata","meta"];function readProductId(value){if(typeof value!=="string"||value.length===0)return null;if(/^[0-9]{6,}$/.test(value))return value;var match=value.match(/(?:product(?:_|-)?id|source(?:_|-)?entity(?:_|-)?id)["'=:\s]+([0-9]{6,})/i);return match?match[1]:null}function extractProductId(start){for(var node=start;node&&node!==document.body;node=node.parentElement){for(var i=0;i<ATTR_NAMES.length;i++){var attrValue=node.getAttribute&&node.getAttribute(ATTR_NAMES[i]);var attrProductId=readProductId(attrValue);if(attrProductId)return attrProductId}var dataset=node.dataset||null;if(dataset){for(var j=0;j<DATASET_KEYS.length;j++){var dataValue=dataset[DATASET_KEYS[j]];var dataProductId=readProductId(dataValue);if(dataProductId)return dataProductId}}}return null}function isInlineMediaSlotElement(node){return !!(node&&node.getAttribute&&node.getAttribute("data-clippy-inline-media-slot")!==null)}function findInlineMediaSlot(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(isInlineMediaSlotElement(node))return node}return null}function readInlineMediaUrl(node){if(!node)return null;return node.getAttribute&&((node.getAttribute("data-clippy-inline-media-url")||node.getAttribute("data-url")||node.getAttribute("data_url")))||node.href||null}function stripHash(url){return String(url).replace(/#.*$/,"")}function urlsMatch(a,b){if(!a||!b)return false;try{return stripHash(new URL(a,loc).href)===stripHash(new URL(b,loc).href)}catch(_){return stripHash(a)===stripHash(b)}}function isFirstPartyReelUrl(value){try{var url=new URL(value,loc);if(url.protocol!=="https:")return false;var host=url.hostname.toLowerCase();var supported=host==="instagram.com"||host.endsWith(".instagram.com")||host==="facebook.com"||host.endsWith(".facebook.com");return supported&&/\/reels?\//i.test(url.pathname)}catch(_){return false}}function isInlineMediaUrlClick(node,href){var slot=findInlineMediaSlot(node);if(!slot)return false;var slotUrl=readInlineMediaUrl(slot);if(slotUrl)return urlsMatch(href,slotUrl);return isFirstPartyReelUrl(href)}function findDataHref(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(node.getAttribute){var href=node.getAttribute("data-href")||node.getAttribute("data-url");if(href)return{href:href,node:node}}}return null}var nativeOpen=window.open;window.open=function(url){if(parent!==window&&typeof url==="string"&&/^https?:\/\//.test(url)){parent.postMessage({type:"ecto:usercontent-link-click",href:url},"*");return null}return nativeOpen?nativeOpen.apply(window,arguments):null};document.addEventListener("click",function(e){var target=e.target instanceof Element?e.target:null;if(!target)return;if(parent===window)return;var a=target.closest?target.closest("a[href]"):null;if(a&&a.href&&/^https?:\/\//.test(a.href)&&a.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(a,a.href))return;var productId=extractProductId(target)||extractProductId(a);if(productId){e.preventDefault();parent.postMessage({type:"ecto-artifact-link-click",productId:productId},"*");return}e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:a.href},"*");return}var dataHref=findDataHref(target);if(dataHref&&/^https?:\/\//.test(dataHref.href)&&dataHref.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(dataHref.node,dataHref.href))return;e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:dataHref.href},"*")}},true)})();</script><script>(function(){var FOCUS_TYPE="ecto:artifact-focus-request";var CLOSE_TYPE="ecto:artifact-close-request";function focusArtifactDocument(){var body=document.body;if(!body)return;try{window.focus();}catch(e){}if(!body.hasAttribute("tabindex"))body.setAttribute("tabindex","-1");try{body.focus({preventScroll:true});}catch(e){try{body.focus();}catch(e2){}}}window.addEventListener("message",function(event){if(event.source!==window.parent)return;var data=event.data;if(!data||typeof data!=="object"||data.type!==FOCUS_TYPE)return;if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",focusArtifactDocument,{once:true});return;}focusArtifactDocument();});window.addEventListener("keydown",function(event){if(event.key!=="Escape")return;window.setTimeout(function(){if(event.defaultPrevented)return;window.parent.postMessage({type:CLOSE_TYPE},"*");},0);});})();</script></body></html>
