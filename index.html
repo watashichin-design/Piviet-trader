@@ -68,4 +68,3 @@ load();setInterval(load,60000);
 </script></body></html>// GIAI DOAN 2 (chot): Khong phai Pi Browser -> ve GitHub, khong cho Brave mo pinet
 // Dang o GitHub roi thi dung yen, khong load lai (khong nhay man hinh)
 document.querySelectorAll('.nav a').forEach(function(a){a.addEventListener('click',function(e){var ua=navigator.userAgent||'';if(/PiBrowser/i.test(ua))return;e.preventDefault();var gh='https://watashichin-design.github.io/Piviet-trader/';if(location.href.indexOf('github.io/Piviet-trader')===-1){location.href=gh;} });});
-
