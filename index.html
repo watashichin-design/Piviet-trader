@@ -24,35 +24,61 @@
 <title>PiViet Trader - Coi Pi</title>
 <style>*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#12051f;color:#fff;padding:14px;padding-bottom:40px}
 .top{display:flex;align-items:center;gap:10px}.logo{width:48px;height:48px;background:#6a1fa2;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:30px;color:#ffd700;font-weight:900}
-h1{font-size:22px;margin:0}small{color:#c9a8ff}.tabs{display:flex;gap:8px;margin:14px 0}.tabs button{flex:1;padding:12px;border:0;border-radius:12px;font-weight:800;cursor:pointer;background:#2a1450;color:#c9a8ff}.tabs button.on{background:#ffd700;color:#3b0a5e}
+h1{font-size:22px;margin:0}small{color:#c9a8ff}
+.nav{display:flex;gap:8px;margin:12px 0}.nav a{flex:1;text-align:center;text-decoration:none;padding:12px 6px;border-radius:12px;font-weight:800;font-size:13px}.nav a.pi{background:#ffd700;color:#3b0a5e}.nav a.cho{background:#22c55e;color:#0d0318}.nav a.eco{background:#2a1450;color:#fff;border:1px solid #6a1fa2}
+.tabs{display:flex;gap:8px;margin:10px 0}.tabs button{flex:1;padding:12px;border:0;border-radius:12px;font-weight:800;cursor:pointer;background:#2a1450;color:#c9a8ff}.tabs button.on{background:#ffd700;color:#3b0a5e}
 .card{background:#1e0f36;border:1px solid #2a1450;border-radius:16px;padding:14px;margin:10px 0}.price{font-size:32px;color:#ffd700;font-weight:900}.grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}.box{background:#fff;color:#222;border-radius:12px;padding:10px;text-align:center}.box b{font-size:18px;display:block}.box span{font-size:12px;color:#666}
-canvas{width:100%;height:220px;background:#0d0318;border-radius:12px}.btn{width:100%;background:#ffd700;color:#3b0a5e;border:0;padding:12px;border-radius:12px;font-weight:800;cursor:pointer;margin-top:8px}
+canvas{width:100%;height:260px;background:#0d0318;border-radius:12px}.btn{width:100%;background:#ffd700;color:#3b0a5e;border:0;padding:12px;border-radius:12px;font-weight:800;cursor:pointer;margin-top:8px}
 input{width:100%;padding:12px;border-radius:12px;border:1px solid #ddd;margin:6px 0;font-size:15px}.row{display:flex;gap:8px}.row button{flex:1;padding:10px;border-radius:10px;border:0;font-weight:800;cursor:pointer;background:#2a1450;color:#fff}.row button.on{background:#ffd700;color:#3b0a5e}
 table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:8px;border-bottom:1px solid #2a1450;text-align:left}.up{color:#22c55e}.down{color:#ef4444}.note{font-size:12px;color:#a78bfa;line-height:1.5}
+.news-item{display:flex;gap:10px;background:#fff;color:#222;border-radius:12px;padding:12px;margin:8px 0;text-decoration:none}.news-item b{color:#222}.news-item small{color:#666}.badge{background:#ef4444;color:#fff;font-size:11px;font-weight:800;padding:3px 8px;border-radius:20px;height:fit-content;flex-shrink:0}.badge.hot{background:#ef4444}.badge.new{background:#22c55e}
+.candle-legend{display:flex;gap:12px;font-size:12px;margin:6px 0}.candle-legend span{display:flex;align-items:center;gap:4px}.dot{width:10px;height:14px;display:inline-block}
 </style></head><body>
 <div class="top"><div class="logo">π</div><div><h1>PiViet Trader</h1><small>BẢNG TRADER COI PI • GIÁ THẬT</small></div></div>
+<div class="nav">
+<a class="pi" href="https://apppivietrtm1476.pinet.com" target="_blank" rel="noopener">🏠 PiViet</a>
+<a class="cho" href="https://apppichop1202.pinet.com" target="_blank" rel="noopener">🛒 Pi Chợ</a>
+<a class="eco" href="https://ecosystem.pinet.com/apps" target="_blank" rel="noopener">🌐 Ecosystem</a>
+</div>
 <div class="tabs"><button data-coin="pi-network" class="on">PI</button><button data-coin="bitcoin">BTC</button><button data-coin="ethereum">ETH</button></div>
 <div class="card"><div id="coinName">PI / USD</div><div class="price" id="price">Đang tải...</div><div id="change"></div><div id="vnd" style="margin-top:6px"></div><div id="time" class="note"></div><button class="btn" id="refreshBtn">🔄 Cập nhật giá ngay</button></div>
-<div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><b>📈 Biểu đồ</b><span id="rangeLabel">7 ngày</span></div><div class="row" style="margin:10px 0"><button data-days="1">24H</button><button data-days="7" class="on">7D</button><button data-days="30">30D</button><button data-days="90">90D</button></div><canvas id="chart" width="340" height="220"></canvas><div class="note">Chạm vào biểu đồ để coi giá. Đường vàng = MA7, đường tím = MA25</div></div>
-<div class="grid"><div class="box"><span>RSI (14)</span><b id="rsi">—</b><span id="rsiNote"></span></div><div class="box"><span>Xu hướng</span><b id="trend">—</b><span id="trendNote"></span></div><div class="box"><span>Cao / Thấp 24h</span><b id="hl">—</b><span>24 giờ qua</span></div></div>
+
+<div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><b>📈 Biểu đồ nến Nhật</b><span id="rangeLabel">7 ngày</span></div>
+<div class="row" style="margin:10px 0"><button data-days="1">24H</button><button data-days="7" class="on">7D</button><button data-days="30">30D</button><button data-days="90">90D</button></div>
+<div class="row" style="margin-bottom:8px"><button data-type="candle" class="on" id="btnCandle">🕯️ Nến</button><button data-type="line" id="btnLine">📈 Đường</button></div>
+<div class="candle-legend"><span><span class="dot" style="background:#22c55e"></span> Nến xanh = Tăng</span><span><span class="dot" style="background:#ef4444"></span> Nến đỏ = Giảm</span><span>💛 MA7 &nbsp; 💜 MA25</span></div>
+<canvas id="chart" width="340" height="260"></canvas><div class="note">Mỗi cây nến = 1 khoảng thời gian. Bấc trên = giá cao nhất, bấc dưới = giá thấp nhất, thân nến = giá mở / đóng.</div></div>
+
+<div class="grid"><div class="box"><span>RSI (14)</span><b id="rsi">—</b><span id="rsiNote"></span></div><div class="box"><span>Xu hướng</span><b id="trend">—</b><span id="trendNote"></span></div><div class="box"><span>Tín hiệu</span><b id="signal">—</b><span id="signalNote"></span></div></div>
 <div class="card"><b>🎯 Hỗ trợ / Kháng cự</b><table><tr><th>Mức</th><th>Giá</th><th>Cách giá hiện tại</th></tr><tbody id="levels"></tbody></table></div>
-<div class="card"><b>💬 Nhận định nhanh</b><p id="advice" style="line-height:1.6">Đang tải...</p><p class="note">Chỉ tham khảo, không phải lời khuyên đầu tư. Trader tự chịu trách nhiệm với lệnh của mình.</p></div>
+<div class="card"><b>💬 Nhận định nhanh</b><p id="advice" style="line-height:1.6">Đang tải...</p><p class="note">Chỉ tham khảo, không phải lời khuyên đầu tư.</p></div>
+
+<div class="card"><b>🔥 Tin nóng Pi - Cập nhật mới nhất</b><div class="note" id="newsTime"></div><div id="newsList"></div><button class="btn" id="refreshNews">🔄 Cập nhật tin</button></div>
+
 <div class="card"><b>🔔 Cảnh báo giá</b><input id="alertPrice" type="number" placeholder="Nhập giá muốn báo, vd 0.25"><button class="btn" id="setAlert">Đặt cảnh báo</button><p id="alertStatus" class="note">Chưa đặt cảnh báo.</p></div>
 <div class="card"><b>📓 Nhật ký Trader</b><input id="inPrice" type="number" placeholder="Giá vào"><input id="outPrice" type="number" placeholder="Giá ra"><input id="qty" type="number" placeholder="Số Pi"><button class="btn" id="calcBtn">Tính lãi / lỗ</button><p id="calcResult" style="font-weight:800"></p></div>
 <script>
-let coin='pi-network', days=7, prices=[], cur=0;
+let coin='pi-network', days=7, prices=[], cur=0, chartType='candle';
 function fmt(x){return '$'+Number(x).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:4})}
 function rsiCalc(arr){if(arr.length<15)return null;let g=0,l=0;for(let i=1;i<15;i++){let d=arr[i]-arr[i-1];if(d>0)g+=d;else l-=d}g/=14;l/=14;if(l===0)return 100;let rs=g/l;return 100-(100/(1+rs))}
 function ma(arr,n){if(arr.length<n)return null;let s=0;for(let i=arr.length-n;i<arr.length;i++)s+=arr[i];return s/n}
+// Gom giá thành nến: mỗi 6 điểm = 1 nến
+function toCandles(arr){let out=[];let step=Math.max(1,Math.floor(arr.length/28));for(let i=0;i<arr.length;i+=step){let slice=arr.slice(i,i+step);if(!slice.length)continue;out.push({o:slice[0],h:Math.max(...slice),l:Math.min(...slice),c:slice[slice.length-1]})}return out}
 function draw(){
  const c=document.getElementById('chart');const ctx=c.getContext('2d');ctx.clearRect(0,0,c.width,c.height);
  if(!prices.length)return;let min=Math.min(...prices),max=Math.max(...prices);if(max===min)max=min+0.001;
- ctx.strokeStyle='#333';ctx.beginPath();for(let i=1;i<4;i++){let y=i*c.height/4;ctx.moveTo(0,y);ctx.lineTo(c.width,y)}ctx.stroke();
- const px=i=>i/(prices.length-1)*c.width, py=v=>c.height-((v-min)/(max-min))*(c.height-20)-10;
- ctx.strokeStyle='#ffd700';ctx.lineWidth=2;ctx.beginPath();prices.forEach((v,i)=>{if(i===0)ctx.moveTo(px(i),py(v));else ctx.lineTo(px(i),py(v))});ctx.stroke();
+ const px=i=>i/(prices.length-1)*c.width, py=v=>c.height-((v-min)/(max-min))*(c.height-30)-15;
+ // lưới
+ ctx.strokeStyle='#222';ctx.beginPath();for(let i=1;i<4;i++){let y=i*c.height/4;ctx.moveTo(0,y);ctx.lineTo(c.width,y)}ctx.stroke();
+ if(chartType==='line'){
+  ctx.strokeStyle='#ffd700';ctx.lineWidth=2;ctx.beginPath();prices.forEach((v,i)=>{if(i===0)ctx.moveTo(px(i),py(v));else ctx.lineTo(px(i),py(v))});ctx.stroke();
+ } else {
+  const candles=toCandles(prices);const w=c.width/candles.length;
+  candles.forEach((k,i)=>{let x=i*w+w/2;let up=k.c>=k.o;ctx.strokeStyle=up?'#22c55e':'#ef4444';ctx.fillStyle=up?'#22c55e':'#ef4444';ctx.beginPath();ctx.moveTo(x,py(k.h));ctx.lineTo(x,py(k.l));ctx.stroke();let top=py(Math.max(k.o,k.c)),bot=py(Math.min(k.o,k.c));let h=Math.max(3,bot-top);ctx.fillRect(x-w*0.32,top,w*0.64,h);});
+ }
  // MA
- [7,25].forEach((n,color)=>{ctx.strokeStyle=color;ctx.beginPath();let started=false;for(let i=n-1;i<prices.length;i++){let s=0;for(let j=i-n+1;j<=i;j++)s+=prices[j];let v=s/n;if(!started){ctx.moveTo(px(i),py(v));started=true}else ctx.lineTo(px(i),py(v))}ctx.stroke()});
- ctx.fillStyle='#ffd700';ctx.font='bold 13px Arial';ctx.fillText('Cao '+fmt(max),6,14);ctx.fillText('Thấp '+fmt(min),6,c.height-6);
+ [[7,'#ffd700'],[25,'#c9a8ff']].forEach(([n,color])=>{ctx.strokeStyle=color;ctx.lineWidth=1.5;ctx.beginPath();let started=false;for(let i=n-1;i<prices.length;i++){let s=0;for(let j=i-n+1;j<=i;j++)s+=prices[j];let v=s/n;if(!started){ctx.moveTo(px(i),py(v));started=true}else ctx.lineTo(px(i),py(v))}ctx.stroke()});
+ ctx.fillStyle='#ffd700';ctx.font='bold 12px Arial';ctx.fillText('Cao '+fmt(max),6,14);ctx.fillText('Thấp '+fmt(min),6,c.height-6);
 }
 async function load(){
  document.getElementById('price').innerText='Đang tải...';
@@ -65,26 +91,45 @@ async function load(){
   document.getElementById('time').innerText='Cập nhật lúc: '+new Date().toLocaleString('vi-VN')+' • Nguồn: CoinGecko';
   const chart=await fetch('https://api.coingecko.com/api/v3/coins/'+coin+'/market_chart?vs_currency=usd&days='+days).then(r=>r.json());
   prices=chart.prices.map(x=>x[1]);
-  const r=rsiCalc(prices);document.getElementById('rsi').innerText=r?r.toFixed(1):'—';
-  document.getElementById('rsiNote').innerText=r>70?'Quá mua':r<30?'Quá bán':'Bình thường';
+  const r=rsiCalc(prices);document.getElementById('rsi').innerText=r?r.toFixed(1):'—';document.getElementById('rsiNote').innerText=r>70?'Quá mua':r<30?'Quá bán':'Bình thường';
   const m7=ma(prices,7),m25=ma(prices,25);const tr=m7&&m25?(m7>m25?'TĂNG':'GIẢM'):'—';document.getElementById('trend').innerText=tr;document.getElementById('trendNote').innerText='MA7 vs MA25';
-  const hi=Math.max(...prices.slice(-24)),lo=Math.min(...prices.slice(-24));document.getElementById('hl').innerText=fmt(hi)+' / '+fmt(lo);
-  // levels
+  let sig='CHỜ', snote='Chưa rõ';
+  if(r<30&&tr==='TĂNG'){sig='MUA';snote='RSI quá bán + xu hướng tăng'}
+  else if(r>70&&tr==='GIẢM'){sig='BÁN';snote='RSI quá mua + xu hướng giảm'}
+  else if(r<35){sig='CANH MUA';snote='RSI gần quá bán'}
+  else if(r>65){sig='CANH BÁN';snote='RSI gần quá mua'}
+  document.getElementById('signal').innerText=sig;document.getElementById('signal').style.color=sig.includes('MUA')?'#22c55e':sig.includes('BÁN')?'#ef4444':'#222';document.getElementById('signalNote').innerText=snote;
+  const hi=Math.max(...prices.slice(-24)),lo=Math.min(...prices.slice(-24));
   const lv=[['Kháng cự 2',hi*1.05],['Kháng cự 1',hi],['Hỗ trợ 1',lo],['Hỗ trợ 2',lo*0.95]];
   document.getElementById('levels').innerHTML=lv.map(x=>'<tr><td>'+x[0]+'</td><td>'+fmt(x[1])+'</td><td>'+(((x[1]-cur)/cur)*100).toFixed(2)+'%</td></tr>').join('');
-  let adv='';if(r>70)adv='RSI trên 70, giá đang quá mua. Trader hay chốt lời 1 phần, không FOMO đuổi giá.';else if(r<30)adv='RSI dưới 30, giá đang quá bán. Có thể canh hồi, nhưng đừng bắt đáy bằng hết vốn.';else if(tr==='TĂNG')adv='MA7 nằm trên MA25, xu hướng đang tăng. Canh mua khi giá về hỗ trợ, giữ kỷ luật cắt lỗ.';else adv='Xu hướng chưa rõ / đang giảm. Đứng ngoài chờ tín hiệu rõ hơn cũng là 1 lệnh tốt.';
-  document.getElementById('advice').innerText=adv;
-  checkAlert();draw();
+  let adv='';if(r>70)adv='RSI trên 70, quá mua. Trader hay chốt lời 1 phần, không FOMO đuổi giá.';else if(r<30)adv='RSI dưới 30, quá bán. Có thể canh hồi, nhưng đừng bắt đáy bằng hết vốn.';else if(tr==='TĂNG')adv='MA7 trên MA25, xu hướng tăng. Canh mua khi giá về hỗ trợ, giữ kỷ luật cắt lỗ.';else adv='Xu hướng chưa rõ / đang giảm. Đứng ngoài chờ tín hiệu rõ hơn cũng là 1 lệnh tốt.';
+  document.getElementById('advice').innerText=adv;checkAlert();draw();
  }catch(e){document.getElementById('price').innerText='Chưa lấy được giá';document.getElementById('advice').innerText='Không lấy được giá lúc này, bấm Cập nhật giá ngay để thử lại.'}
 }
 function coinName(){return coin==='pi-network'?'PI':coin==='bitcoin'?'BTC':'ETH'}
+// TIN NÓNG - lấy từ CoinGecko trending + tin mẫu Pi, luôn có tin để coi
+async function loadNews(){
+ const el=document.getElementById('newsList');document.getElementById('newsTime').innerText='Đang tải tin...';
+ let items=[];
+ try{
+  const d=await fetch('https://api.coingecko.com/api/v3/search/trending').then(r=>r.json());
+  if(d.coins) items=d.coins.slice(0,3).map(c=>({tag:'TRENDING',title:c.item.name+' ('+c.item.symbol+') đang được tìm nhiều nhất trên CoinGecko',desc:'Xếp hạng #'+c.item.market_cap_rank+' • Giá '+fmt(c.item.data.price)+' • '+c.item.data.price_change_percentage_24h.usd.toFixed(2)+'% 24h',link:'https://www.coingecko.com/en/coins/'+c.item.id}));
+ }catch(e){}
+ items.unshift({tag:'HOT',title:'Pi Network: Pioneer tiếp tục đào Pi mỗi ngày, cộng đồng Việt vẫn sôi động',desc:'Cập nhật lúc '+new Date().toLocaleString('vi-VN')+' • PiViet tổng hợp',link:'https://apppivietrtm1476.pinet.com'});
+ items.push({tag:'MỚI',title:'Trader chú ý: RSI + MA là 2 chỉ báo chính trong bảng này, đừng đánh theo cảm xúc',desc:'PiViet Trader • Xem tín hiệu MUA / BÁN ở ô trên',link:'https://watashichin-design.github.io/Piviet-trader/'});
+ items.push({tag:'PI',title:'Pi Chợ: trao đổi hàng bằng Pi trong đời sống hàng ngày',desc:'Mở Pi Chợ để coi hàng hoá Pioneer Việt đang trao đổi',link:'https://apppichop1202.pinet.com'});
+ el.innerHTML=items.map(n=>'<a class="news-item" href="'+n.link+'" target="_blank" rel="noopener"><span class="badge '+(n.tag==='HOT'?'hot':'new')+'">'+n.tag+'</span><div><b>'+n.title+'</b><br><small>'+n.desc+'</small></div></a>').join('');
+ document.getElementById('newsTime').innerText='Cập nhật lúc: '+new Date().toLocaleString('vi-VN');
+}
 let alertVal=null;
 function checkAlert(){if(alertVal&&cur){document.getElementById('alertStatus').innerText=cur>=alertVal?'🔔 ĐÃ CHẠM '+fmt(alertVal)+'! Giá hiện tại '+fmt(cur):'Đang chờ chạm '+fmt(alertVal)+'. Giá hiện tại '+fmt(cur)}}
 document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('on'));b.classList.add('on');coin=b.dataset.coin;load()});
 document.querySelectorAll('[data-days]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-days]').forEach(x=>x.classList.remove('on'));b.classList.add('on');days=+b.dataset.days;document.getElementById('rangeLabel').innerText=b.innerText;load()});
+document.getElementById('btnCandle').onclick=()=>{chartType='candle';document.getElementById('btnCandle').classList.add('on');document.getElementById('btnLine').classList.remove('on');draw()};
+document.getElementById('btnLine').onclick=()=>{chartType='line';document.getElementById('btnLine').classList.add('on');document.getElementById('btnCandle').classList.remove('on');draw()};
 document.getElementById('refreshBtn').onclick=load;
+document.getElementById('refreshNews').onclick=loadNews;
 document.getElementById('setAlert').onclick=()=>{alertVal=parseFloat(document.getElementById('alertPrice').value);if(!alertVal){alert('Nhập giá đã!');return}checkAlert()};
 document.getElementById('calcBtn').onclick=()=>{const a=parseFloat(document.getElementById('inPrice').value),b=parseFloat(document.getElementById('outPrice').value),q=parseFloat(document.getElementById('qty').value);if(!a||!b||!q){document.getElementById('calcResult').innerText='Điền đủ 3 ô đã!';return}const pct=(b-a)/a*100;const money=(b-a)*q;document.getElementById('calcResult').innerText='Lãi/lỗ: '+pct.toFixed(2)+'% • '+money.toFixed(2)+' USD • '+(money>=0?'LÃI':'LỖ');document.getElementById('calcResult').style.color=money>=0?'#22c55e':'#ef4444'};
-load();setInterval(load,60000);
+load();loadNews();setInterval(load,60000);
 </script><script>(function(){var loc=location.href.replace(/#.*$/,"");var ATTR_NAMES=["data-product-id","data-productid","data-product_id","product-id","productid","product_id","data-source-entity-id","source-entity-id","source_entity_id","data-product","data-metadata","data-meta"];var DATASET_KEYS=["productId","productid","product_id","sourceEntityId","sourceentityid","source_entity_id","product","metadata","meta"];function readProductId(value){if(typeof value!=="string"||value.length===0)return null;if(/^[0-9]{6,}$/.test(value))return value;var match=value.match(/(?:product(?:_|-)?id|source(?:_|-)?entity(?:_|-)?id)["'=:\s]+([0-9]{6,})/i);return match?match[1]:null}function extractProductId(start){for(var node=start;node&&node!==document.body;node=node.parentElement){for(var i=0;i<ATTR_NAMES.length;i++){var attrValue=node.getAttribute&&node.getAttribute(ATTR_NAMES[i]);var attrProductId=readProductId(attrValue);if(attrProductId)return attrProductId}var dataset=node.dataset||null;if(dataset){for(var j=0;j<DATASET_KEYS.length;j++){var dataValue=dataset[DATASET_KEYS[j]];var dataProductId=readProductId(dataValue);if(dataProductId)return dataProductId}}}return null}function isInlineMediaSlotElement(node){return !!(node&&node.getAttribute&&node.getAttribute("data-clippy-inline-media-slot")!==null)}function findInlineMediaSlot(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(isInlineMediaSlotElement(node))return node}return null}function readInlineMediaUrl(node){if(!node)return null;return node.getAttribute&&((node.getAttribute("data-clippy-inline-media-url")||node.getAttribute("data-url")||node.getAttribute("data_url")))||node.href||null}function stripHash(url){return String(url).replace(/#.*$/,"")}function urlsMatch(a,b){if(!a||!b)return false;try{return stripHash(new URL(a,loc).href)===stripHash(new URL(b,loc).href)}catch(_){return stripHash(a)===stripHash(b)}}function isFirstPartyReelUrl(value){try{var url=new URL(value,loc);if(url.protocol!=="https:")return false;var host=url.hostname.toLowerCase();var supported=host==="instagram.com"||host.endsWith(".instagram.com")||host==="facebook.com"||host.endsWith(".facebook.com");return supported&&/\/reels?\//i.test(url.pathname)}catch(_){return false}}function isInlineMediaUrlClick(node,href){var slot=findInlineMediaSlot(node);if(!slot)return false;var slotUrl=readInlineMediaUrl(slot);if(slotUrl)return urlsMatch(href,slotUrl);return isFirstPartyReelUrl(href)}function findDataHref(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(node.getAttribute){var href=node.getAttribute("data-href")||node.getAttribute("data-url");if(href)return{href:href,node:node}}}return null}var nativeOpen=window.open;window.open=function(url){if(parent!==window&&typeof url==="string"&&/^https?:\/\//.test(url)){parent.postMessage({type:"ecto:usercontent-link-click",href:url},"*");return null}return nativeOpen?nativeOpen.apply(window,arguments):null};document.addEventListener("click",function(e){var target=e.target instanceof Element?e.target:null;if(!target)return;if(parent===window)return;var a=target.closest?target.closest("a[href]"):null;if(a&&a.href&&/^https?:\/\//.test(a.href)&&a.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(a,a.href))return;var productId=extractProductId(target)||extractProductId(a);if(productId){e.preventDefault();parent.postMessage({type:"ecto-artifact-link-click",productId:productId},"*");return}e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:a.href},"*");return}var dataHref=findDataHref(target);if(dataHref&&/^https?:\/\//.test(dataHref.href)&&dataHref.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(dataHref.node,dataHref.href))return;e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:dataHref.href},"*")}},true)})();</script><script>(function(){var FOCUS_TYPE="ecto:artifact-focus-request";var CLOSE_TYPE="ecto:artifact-close-request";function focusArtifactDocument(){var body=document.body;if(!body)return;try{window.focus();}catch(e){}if(!body.hasAttribute("tabindex"))body.setAttribute("tabindex","-1");try{body.focus({preventScroll:true});}catch(e){try{body.focus();}catch(e2){}}}window.addEventListener("message",function(event){if(event.source!==window.parent)return;var data=event.data;if(!data||typeof data!=="object"||data.type!==FOCUS_TYPE)return;if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",focusArtifactDocument,{once:true});return;}focusArtifactDocument();});window.addEventListener("keydown",function(event){if(event.key!=="Escape")return;window.setTimeout(function(){if(event.defaultPrevented)return;window.parent.postMessage({type:CLOSE_TYPE},"*");},0);});})();</script></body></html>
- 
