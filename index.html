@@ -65,19 +65,7 @@ document.getElementById('refreshBtn').onclick=load;
 document.getElementById('setAlert').onclick=()=>{alertVal=parseFloat(document.getElementById('alertPrice').value);if(!alertVal){alert('Nhập giá đã!');return}checkAlert()};
 document.getElementById('calcBtn').onclick=()=>{const a=parseFloat(document.getElementById('inPrice').value),b=parseFloat(document.getElementById('outPrice').value),q=parseFloat(document.getElementById('qty').value);if(!a||!b||!q){document.getElementById('calcResult').innerText='Điền đủ 3 ô đã!';return}const pct=(b-a)/a*100;const money=(b-a)*q;document.getElementById('calcResult').innerText='Lãi/lỗ: '+pct.toFixed(2)+'% • '+money.toFixed(2)+' USD • '+(money>=0?'LÃI':'LỖ');document.getElementById('calcResult').style.color=money>=0?'#22c55e':'#ef4444'};
 load();setInterval(load,60000);
-</script></body></html>// GIAI DOAN 1 + 2: Bam PiViet / Pi Cho / Eco
-// Co Pi Browser (da cai) -> Android mo Pi Browser (Intent)
-// Khong co Pi Browser -> tu ve GitHub (fallback_url)
-function openPiLink(pinetUrl){
-  var gh='https://watashichin-design.github.io/Piviet-trader/';
-  var ua=navigator.userAgent||'';
-  if(/PiBrowser/i.test(ua)){ window.location.href=pinetUrl; return; }
-  // Thu mo bang app Pi Browser qua Intent, neu khong co app thi fallback ve GitHub
-  var host=pinetUrl.replace('https://','').replace('http://','');
-  var intent='intent://'+host+'#Intent;scheme=https;package=com.pi.browser;S.browser_fallback_url='+encodeURIComponent(gh)+';end';
-  // Android Chrome/Brave hieu intent, iPhone / desktop thi ve GitHub luon
-  if(/Android/i.test(ua)){ window.location.href=intent; setTimeout(function(){ if(document.visibilityState==='visible'){ location.href=gh; } }, 2500); }
-  else { location.href=gh; }
-}
-document.querySelectorAll('.nav a').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();openPiLink(a.href);});});
+</script></body></html>// GIAI DOAN 2 (chot): Khong phai Pi Browser -> ve GitHub, khong cho Brave mo pinet
+// Dang o GitHub roi thi dung yen, khong load lai (khong nhay man hinh)
+document.querySelectorAll('.nav a').forEach(function(a){a.addEventListener('click',function(e){var ua=navigator.userAgent||'';if(/PiBrowser/i.test(ua))return;e.preventDefault();var gh='https://watashichin-design.github.io/Piviet-trader/';if(location.href.indexOf('github.io/Piviet-trader')===-1){location.href=gh;} });});
 
