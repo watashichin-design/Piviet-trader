@@ -53,11 +53,11 @@ table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:8px;borde
 
 <div class="grid"><div class="box"><span>RSI (14)</span><b id="rsi">—</b><span id="rsiNote"></span></div><div class="box"><span>Xu hướng</span><b id="trend">—</b><span id="trendNote"></span></div><div class="box"><span>Tín hiệu</span><b id="signal">—</b><span id="signalNote"></span></div></div>
 <div class="card"><b>🎯 Hỗ trợ / Kháng cự</b><table><tr><th>Mức</th><th>Giá</th><th>Cách giá hiện tại</th></tr><tbody id="levels"></tbody></table></div>
-<div class="card" style="border:2px solid #ffd700"><b>📅 Vùng mua / Vùng bán cho ngày mai</b><div class="note" id="zoneDate">Tự tính từ nến hôm nay — cập nhật theo giá thật</div>
+<div class="card" style="border:2px solid #ffd700"><b>📅 Vùng mua / Vùng bán cho ngày mai</b><div class="note" id="zoneDate">LUÔN TÍNH THEO NẾN 24H — dù bạn đang coi 7D / 30D</div>
 <div class="zone-grid" style="margin:12px 0"><div class="zone zone-buy"><span>🟢 VÙNG MUA</span><b id="zoneBuy">—</b><span id="zoneBuyNote"></span></div><div class="zone zone-sell"><span>🔴 VÙNG BÁN / CHỐT LỜI</span><b id="zoneSell">—</b><span id="zoneSellNote"></span></div><div class="zone zone-stop"><span>🛑 CẮT LỖ</span><b id="zoneStop">—</b><span id="zoneStopNote">Nếu đóng nến dưới giá này</span></div><div class="zone zone-tp"><span>🎯 CHỐT LỜI 2</span><b id="zoneTp2">—</b><span id="zoneTp2Note">Mục tiêu xa hơn</span></div></div>
 <div id="zonePlan"></div>
 <div style="margin-top:10px"><b>Kế hoạch cho ngày mai:</b><p id="zoneAdvice" style="line-height:1.6"></p></div>
-<p class="note">Cách tính: Pivot = (Cao nhất + Thấp nhất + Giá đóng)/3. Vùng mua = quanh Pivot / Hỗ trợ 1. Vùng bán = Kháng cự 1 / 2. Cắt lỗ = dưới Hỗ trợ 2. Tỉ lệ Lãi/Lỗ luôn tính sẵn để bạn không đánh kèo lỗ nhiều hơn lãi. Chỉ tham khảo, không phải lời khuyên đầu tư.</p>
+<p class="note">Cách tính: LUÔN lấy Cao / Thấp / Đóng của 24H qua để tính Pivot, không ăn theo khung 7D / 30D bạn đang coi. Pivot = (Cao nhất 24H + Thấp nhất 24H + Giá đóng 24H)/3. Vùng mua = quanh Pivot / Hỗ trợ 1. Vùng bán = Kháng cự 1 / 2. Cắt lỗ = dưới Hỗ trợ 2. Tỉ lệ Lãi/Lỗ luôn tính sẵn để bạn không đánh kèo lỗ nhiều hơn lãi. Chỉ tham khảo, không phải lời khuyên đầu tư.</p>
 <button class="btn" id="copyPlan">📋 Copy kế hoạch ngày mai</button><p class="note" id="copyPlanStatus"></p></div>
 <div class="card"><b>💬 Nhận định nhanh</b><p id="advice" style="line-height:1.6">Đang tải...</p><p class="note">Chỉ tham khảo, không phải lời khuyên đầu tư.</p></div>
 
@@ -165,9 +165,16 @@ document.getElementById('zoomIn').onclick=()=>{chartZoom=Math.min(1400,chartZoom
 document.getElementById('zoomOut').onclick=()=>{chartZoom=Math.max(340,chartZoom-200);document.getElementById('chart').style.width=chartZoom+'px';draw()};
 document.getElementById('scrollEnd').onclick=()=>{document.querySelector('.chart-wrap').scrollLeft=9999};
 
-function calcZones(){
- if(!prices.length||!cur) return;
- const hi=Math.max(...prices), lo=Math.min(...prices), close=prices[prices.length-1];
+async function calcZones(){
+ if(!cur) return;
+ // LUÔN lấy nến 24H riêng, không dùng mảng prices của khung 7D/30D
+ let arr = prices;
+ try{
+  const d = await fetch('https://api.coingecko.com/api/v3/coins/'+coin+'/market_chart?vs_currency=usd&days=1').then(r=>r.json());
+  if(d.prices && d.prices.length>10) arr = d.prices.map(x=>x[1]);
+ }catch(e){ /* lỗi mạng thì dùng tạm prices hiện tại */ }
+ if(!arr.length) return;
+ const hi=Math.max(...arr), lo=Math.min(...arr), close=arr[arr.length-1];
  const pivot=(hi+lo+close)/3;
  const r1=2*pivot-lo, s1=2*pivot-hi, r2=pivot+(hi-lo), s2=pivot-(hi-lo);
  const buyLow=s1, buyHigh=pivot, sellLow=r1, sellHigh=r2, stop=s2;
@@ -178,11 +185,11 @@ function calcZones(){
  document.getElementById('zoneSell').innerText=fmt(sellLow)+' - '+fmt(sellHigh);
  document.getElementById('zoneSellNote').innerText='Chốt 50% ở '+fmt(sellLow)+', còn lại giữ lên '+fmt(sellHigh);
  document.getElementById('zoneStop').innerText=fmt(stop);
- document.getElementById('zoneStopNote').innerText='Lỗ tối đa nếu mua ở '+fmt(buyMid)+' là '+((risk/buyMid)*100).toFixed(2)+'%';
+ document.getElementById('zoneStopNote').innerText='Lỗ tối đa nếu mua ở '+fmt(buyMid)+' là '+((risk/buyMid)*100).toFixed(2)+'% • Tính theo 24H nên cắt lỗ gọn hơn';
  document.getElementById('zoneTp2').innerText=fmt(r2);
  document.getElementById('zoneTp2Note').innerText='Nếu phá '+fmt(r1)+' mới tính tiếp';
  const tmr=new Date(Date.now()+86400000);
- document.getElementById('zoneDate').innerText='Tính từ nến '+days+' ngày qua • Cho ngày '+tmr.toLocaleDateString('vi-VN')+' • Pivot: '+fmt(pivot);
+ document.getElementById('zoneDate').innerText='LUÔN TÍNH THEO NẾN 24H • Cho ngày '+tmr.toLocaleDateString('vi-VN')+' • Pivot 24H: '+fmt(pivot)+' • Cao 24H: '+fmt(hi)+' • Thấp 24H: '+fmt(lo);
  document.getElementById('zonePlan').innerHTML=
   '<div class="plan-line"><span>Giá hiện tại</span><b>'+fmt(cur)+'</b></div>'+
   '<div class="plan-line"><span>🟢 Mua 1</span><b>'+fmt(buyLow)+'</b></div>'+
@@ -192,12 +199,12 @@ function calcZones(){
   '<div class="plan-line"><span>🎯 Chốt lời 2</span><b style="color:#22c55e">'+fmt(r2)+'</b></div>'+
   '<div class="plan-line"><span>⚖️ Tỉ lệ Lãi / Lỗ</span><b>'+rr.toFixed(2)+' : 1 '+(rr>=2?'✅ Đẹp':'⚠️ Chưa đẹp, chờ giá về sát vùng mua hơn')+'</b></div>';
  let adv='';
- if(cur>buyHigh&&cur<r1) adv='Giá đang ở giữa vùng mua và vùng bán. Đừng FOMO đuổi. Chờ giá về vùng mua '+fmt(buyLow)+' - '+fmt(buyHigh)+' mới mua. Nếu đang cầm hàng, giữ và chốt dần ở '+fmt(r1)+'.';
- else if(cur<=buyHigh) adv='Giá đang ở / gần vùng mua. Có thể mua dần 50% ở đây, còn 50% chờ về '+fmt(buyLow)+'. Nhớ cắt lỗ nếu đóng nến dưới '+fmt(stop)+'.';
- else if(cur>=r1) adv='Giá đã lên tới vùng bán '+fmt(r1)+'. Không nên mua đuổi ở đây. Ai đang cầm thì chốt 50%, còn lại dời cắt lỗ lên '+fmt(pivot)+' để bảo vệ lãi.';
+ if(cur>buyHigh&&cur<r1) adv='Giá đang ở giữa vùng mua và vùng bán (tính theo 24H). Đừng FOMO đuổi. Chờ giá về vùng mua '+fmt(buyLow)+' - '+fmt(buyHigh)+' mới mua. Nếu đang cầm hàng, giữ và chốt dần ở '+fmt(r1)+'.';
+ else if(cur<=buyHigh) adv='Giá đang ở / gần vùng mua 24H. Có thể mua dần 50% ở đây, còn 50% chờ về '+fmt(buyLow)+'. Nhớ cắt lỗ nếu đóng nến dưới '+fmt(stop)+'.';
+ else if(cur>=r1) adv='Giá đã lên tới vùng bán 24H '+fmt(r1)+'. Không nên mua đuổi ở đây. Ai đang cầm thì chốt 50%, còn lại dời cắt lỗ lên '+fmt(pivot)+' để bảo vệ lãi.';
  else adv='Giá đang lửng lơ. Chờ về vùng mua hoặc phá vùng bán rồi mới đánh.';
  document.getElementById('zoneAdvice').innerText=adv;
- window.__planText='📅 KẾ HOẠCH '+coinName()+' NGÀY '+tmr.toLocaleDateString('vi-VN')+' (PiViet Trader)\nGiá hiện tại: '+fmt(cur)+'\n🟢 Mua: '+fmt(buyLow)+' - '+fmt(buyHigh)+'\n🛑 Cắt lỗ: '+fmt(stop)+'\n🎯 Chốt lời 1: '+fmt(r1)+'\n🎯 Chốt lời 2: '+fmt(r2)+'\n⚖️ Lãi/Lỗ: '+rr.toFixed(2)+' : 1\n'+adv+'\nLink: https://watashichin-design.github.io/Piviet-trader/';
+ window.__planText='📅 KẾ HOẠCH '+coinName()+' NGÀY '+tmr.toLocaleDateString('vi-VN')+' (PiViet Trader - Tính theo nến 24H)\nGiá hiện tại: '+fmt(cur)+'\nCao 24H: '+fmt(hi)+' • Thấp 24H: '+fmt(lo)+' • Pivot: '+fmt(pivot)+'\n🟢 Mua: '+fmt(buyLow)+' - '+fmt(buyHigh)+'\n🛑 Cắt lỗ: '+fmt(stop)+'\n🎯 Chốt lời 1: '+fmt(r1)+'\n🎯 Chốt lời 2: '+fmt(r2)+'\n⚖️ Lãi/Lỗ: '+rr.toFixed(2)+' : 1\n'+adv+'\nLink: https://watashichin-design.github.io/Piviet-trader/';
 }
 document.getElementById('copyPlan').onclick=async()=>{const t=window.__planText||'Chưa có kế hoạch';try{await navigator.clipboard.writeText(t);document.getElementById('copyPlanStatus').innerText='✅ Đã copy! Dán lên TikTok / Zalo / Facebook là được.'}catch(e){prompt('Copy kế hoạch:',t)}};
 loadSentiment();
